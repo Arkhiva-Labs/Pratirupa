@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 144" role="img" aria-labelledby="title">
+  <title id="title">Pratirupa architectonic horizontal logo on dark</title>
+  <defs>
+    <linearGradient id="upper" gradientUnits="userSpaceOnUse" x1="804" y1="105" x2="200" y2="431">
+      <stop offset="0" stop-color="#dedede"/>
+      <stop offset="1" stop-color="#f9f9f9"/>
+    </linearGradient>
+    <linearGradient id="top" gradientUnits="userSpaceOnUse" x1="804" y1="105" x2="501" y2="374">
+      <stop offset="0" stop-color="#a4a4a4"/>
+      <stop offset="1" stop-color="#8d8d8d"/>
+    </linearGradient>
+    <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="655" y1="591" x2="475" y2="714">
+      <stop offset="0" stop-color="#555555"/>
+      <stop offset="1" stop-color="#6b6b6b"/>
+    </linearGradient>
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="200" y1="431" x2="414" y2="500">
+      <stop offset="0" stop-color="#bababa"/>
+      <stop offset="1" stop-color="#8f8f8f"/>
+    </linearGradient>
+    <linearGradient id="middle" gradientUnits="userSpaceOnUse" x1="474" y1="328" x2="631" y2="482">
+      <stop offset="0" stop-color="#999999"/>
+      <stop offset="1" stop-color="#d7d7d7"/>
+    </linearGradient>
+    <linearGradient id="forward" gradientUnits="userSpaceOnUse" x1="746" y1="423" x2="575" y2="567">
+      <stop offset="0" stop-color="#ececec"/>
+      <stop offset="1" stop-color="#fafafa"/>
+    </linearGradient>
+    <linearGradient id="lower" gradientUnits="userSpaceOnUse" x1="157" y1="714" x2="637" y2="580">
+      <stop offset="0" stop-color="#f4f4f4"/>
+      <stop offset="1" stop-color="#e5e5e5"/>
+    </linearGradient>
+  </defs>
+  <g id="symbol" transform="translate(-12 -4) scale(.184)">
+    <path fill="#808080" fill-rule="evenodd" d="M200 431 308.72 372.32 266 224 447.64 297.34 804 105 746 423 817 648 584 714H157L359 624.8Z M430.4 453 629 403 597 511.4 542 544 414 500Z"/>
+    <path fill="#9b9b9b" d="M266 224 447.64 297.34 308.72 372.32Z"/>
+    <path fill="url(#upper)" d="M200 431 804 105 474 328 407 369Z"/>
+    <path fill="url(#top)" d="M474 328 804 105 746 423Z"/>
+    <path fill="#757575" d="M746 423 817 648 655 591Z"/>
+    <path fill="#c0c0c0" d="M655 591 817 648 584 714Z"/>
+    <path fill="url(#base)" d="M157 714 655 591 584 714Z"/>
+    <path fill="url(#left)" d="M200 431 407 369 414 500Z"/>
+    <path fill="#6b6b6b" d="M200 431 414 500 359 624.8Z"/>
+    <path fill="#bcbcbc" d="M407 369 474 328 414 500Z"/>
+    <path fill="url(#middle)" d="M474 328 746 423 597 511.4 629 403 430.4 453Z"/>
+    <path fill="#a7a7a7" d="M414 500 542 544 359 624.8Z"/>
+    <path fill="url(#forward)" d="M746 423 655 591 542 544 597 511.4Z"/>
+    <path fill="url(#lower)" d="M157 714 359 624.8 542 544 655 591Z"/>
+    <path fill="#ffffff" d="M200 431 435 341 804 105 474 328 407 369Z"/>
+  </g>
+  <g id="wordmark" aria-label="PRATIRUPA" fill="#f7f7f7" fill-rule="evenodd" transform="translate(174 50)">
+    <path transform="translate(0 0)" d="M0 0H33L45 10V16L32 30H15L7 33.2L0 36.4Z M0 38.8L7 35.6V49L0 54Z M7 6H31L39 13L7 28Z"/>
+    <path transform="translate(59 0)" d="M0 0H33L45 10V17L25 31L49 54H40L16 31L39 14L31 6H7V31.3L0 34.5Z M0 36.9L7 33.7V49L0 54Z"/>
+    <path transform="translate(116 0)" d="M0 54L31 -1L62 54H53.5L31 13.5L8.5 54Z"/>
+    <path transform="translate(175 0)" d="M0 6L5 0H51L46 6H29V49L22 54V6Z"/>
+    <path transform="translate(241 0)" d="M0 0H7V49L0 54Z"/>
+    <path transform="translate(269 0)" d="M0 0H33L45 10V17L25 31L49 54H40L16 31L39 14L31 6H7V31.3L0 34.5Z M0 36.9L7 33.7V49L0 54Z"/>
+    <path transform="translate(332 0)" d="M0 0H7V37L17.5 48H29.5L40 37V0H47V39.5L32.5 54H14.5L0 39.5Z"/>
+    <path transform="translate(395 0)" d="M0 0H33L45 10V16L32 30H15L7 33.2L0 36.4Z M0 38.8L7 35.6V49L0 54Z M7 6H31L39 13L7 28Z"/>
+    <path transform="translate(444 0)" d="M0 54L31 -1L62 54H53.5L31 13.5L8.5 54Z"/>
+  </g>
+</svg>
