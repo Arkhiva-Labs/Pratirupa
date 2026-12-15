@@ -10,6 +10,7 @@
   <p><em>Another form, the same information.</em></p>
   <p>A research project by <a href="https://github.com/Arkhiva-Labs">Arkhiva Labs</a></p>
   <p><a href="Paper/PRT-CN-001.pdf">Research Concept Note</a> · <a href="Paper/Pratirupa_PRT-BL-001.pdf">Experimental Baseline</a> · <a href="Paper/PRT-TR-001.pdf">Execution by Demand</a></p>
+  <p><a href="Paper/PRT-PRG-001.pdf">Reconstruction Graph</a> · <a href="Paper/PRT-JARE-001.pdf">Adaptive Execution</a></p>
 </div>
 
 ## Overview
@@ -84,13 +85,28 @@ A proposed method should be evaluated against the smallest relevant conventional
 | PRT-BL-001 | [Storage by Reconstruction: An Experimental Baseline for Lossless Computational Archiving](Paper/Pratirupa_PRT-BL-001.pdf) | Implemented methods, measurements, controls and reproducibility record |
 | PRT-TR-001 | [Storage by Reconstruction, Execution by Demand](Paper/PRT-TR-001.pdf) | Trials 01–09 on adaptive representation, query equivalence, and selective execution |
 
+**Frozen research baseline.** On 15 December 2026, Arkhiva Labs marked the [published PRT-TR-001](https://github.com/Arkhiva-Labs/Pratirupa/blob/9bf041a3a9c254945caedb25e42b8944b9411e7e/Paper/PRT-TR-001.pdf) at commit [`9bf041a`](https://github.com/Arkhiva-Labs/Pratirupa/commit/9bf041a3a9c254945caedb25e42b8944b9411e7e) with the annotated tag `freeze/PRT-TR-001`. The freeze covers the report through Trial 09. The two specifications below can evolve independently.
+
+## Technical specifications
+
+Both documents are **Proposed Revision 1** (15 December 2026). Read PRG first for the data model and JARE next for the decisions a reader makes at runtime.
+
+| Identifier | Specification | Scope |
+| :-- | :-- | :-- |
+| PRT-PRG-001 | [Pratirupa Reconstruction Graph](Paper/PRT-PRG-001.pdf) | Immutable versions, PRG1 snapshots, reconstruction recipes, optional PRX1 equivalence evidence, and validation |
+| PRT-JARE-001 | [Joint Adaptive Representation and Execution](Paper/PRT-JARE-001.pdf) | Request contracts, plan selection, bounded equivalence checks, shared work, memory limits, cancellation, and recovery |
+
+The two specifications use the same example. Two images agree across the top row but differ in a hidden color channel on the bottom row. PRG records exactly which row can be shared. JARE decides whether to reuse that answer or compute it directly.
+
+The trials predate these formats. The 1,308-byte index measured in Trial 09 used an experimental encoding. JARE's deterministic examples use simulated costs. Production performance remains to be measured.
+
 ## Status
 
-Pratirupa is at the experimental research stage. General representation synthesis, graph optimization, selective retrieval and long-term archival stability remain open problems. The PDF pilot offers limited evidence for structural exposure (H1). For parametric discovery (H2), W16A shows size savings on designed affine inputs using a fixed detector. Candidate search time and net benefit on held-out data remain unmeasured. PRT-TR-001 provides initial evidence for selective reconstruction (H3) on specific byte ranges and texture regions. General dependency bounds remain open. Stronger generalization claims require evaluation on a representative public held-out corpus. The public repository contains the reports. The companion measurement package, prototype code, private boards and original inputs are outside this publication.
+Pratirupa is at the experimental research stage. General representation synthesis, graph optimization, selective retrieval and long-term archival stability remain open problems. The PDF pilot offers limited evidence for structural exposure (H1). For parametric discovery (H2), W16A shows size savings on designed affine inputs using a fixed detector. Candidate search time and net benefit on held-out data remain unmeasured. PRT-TR-001 provides initial evidence for selective reconstruction (H3) on specific byte ranges and texture regions. General dependency bounds remain open. Stronger generalization claims require evaluation on a representative public held-out corpus. This repository publishes the research records and technical specifications. Companion packages, prototype code, private boards and original inputs remain outside this publication.
 
 ## Citation
 
-Please cite the relevant research record, rather than attributing unverified capabilities to the project.
+Cite the research report for experimental results and the relevant specification revision for interface requirements.
 
 ```bibtex
 @techreport{arkhiva2026pratirupa,
@@ -116,6 +132,26 @@ Please cite the relevant research record, rather than attributing unverified cap
   title       = {Storage by Reconstruction, Execution by Demand: An Empirical Investigation of Adaptive Information Representation, Computational Equivalence, and Demand-Driven Execution},
   institution = {Arkhiva Labs},
   number      = {PRT-TR-001},
+  year        = {2026},
+  month       = dec
+}
+
+@techreport{arkhiva2026prg,
+  author      = {{Arkhiva Labs}},
+  title       = {Pratirupa Reconstruction Graph: Versioned Content, Reconstruction Recipes, and Evidence for Exact Reuse},
+  institution = {Arkhiva Labs},
+  type        = {Technical specification, proposed revision 1},
+  number      = {PRT-PRG-001},
+  year        = {2026},
+  month       = dec
+}
+
+@techreport{arkhiva2026jare,
+  author      = {{Arkhiva Labs}},
+  title       = {Joint Adaptive Representation and Execution: Demand Planning, Exact Reuse, and Resource-Bounded Execution},
+  institution = {Arkhiva Labs},
+  type        = {Technical specification, proposed revision 1},
+  number      = {PRT-JARE-001},
   year        = {2026},
   month       = dec
 }
