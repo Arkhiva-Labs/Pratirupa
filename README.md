@@ -9,7 +9,7 @@
   <p><strong>Exact Computational Representation of Information</strong></p>
   <p><em>Another form, the same information.</em></p>
   <p>A research project by <a href="https://github.com/Arkhiva-Labs">Arkhiva Labs</a></p>
-  <p><a href="Paper/PRT-CN-001.pdf">Research Concept Note</a> · <a href="Paper/Pratirupa_PRT-BL-001.pdf">Experimental Baseline</a></p>
+  <p><a href="Paper/PRT-CN-001.pdf">Research Concept Note</a> · <a href="Paper/Pratirupa_PRT-BL-001.pdf">Experimental Baseline</a> · <a href="Paper/PRT-TR-001.pdf">Execution by Demand</a></p>
 </div>
 
 ## Overview
@@ -57,6 +57,14 @@ The metrics use input length $N$, archive size $S$, and decode time $T_d$.
 
 The baseline verifies byte-for-byte reconstruction and exhaustively checks all 4,096 admissible fixed-length W16A tokens. The PDF result is limited to one document rich in Type 1 font data. The original PDF is private; the reported timings are from an in-memory single-machine experiment, not an end-to-end archive service. These limitations remain part of the evidence.
 
+## Selective reconstruction and reuse
+
+[PRT-TR-001](Paper/PRT-TR-001.pdf) studies how much work a reader can skip when a request needs only part of an object. Trials 01–09 covered geometric layouts, 130 asset payloads across eleven boards, and a separate collection of 2,848 texture entries. For textures, exact recovery covers RGBA samples, dimensions, paths and metadata. It does not imply byte-for-byte recovery of the original PNGs or mod archives.
+
+For an upper-left 8 × 8 crop, 2,732 distinct bitmaps produced 2,425 distinct answers. An index of 1,308 bytes recorded the 307 redundant evaluations for that request. Moving the crop can invalidate a match.
+
+With the same verified mapping and a 2% storage allowance, selecting records for decoding speed yielded a median of **82.35 ms** per corner pass. Selecting records to expose the most equalities took **130.42 ms**. These medians cover eleven rounds on the same collection. A simpler conversion had the lowest median for mixed regions. The value of recognizing a match depends on the work it saves.
+
 ## Research direction
 
 0. Preserve the baseline, reproduce the available tests, and establish a public held-out corpus.
@@ -66,7 +74,7 @@ The baseline verifies byte-for-byte reconstruction and exhaustively checks all 4
 4. Measure exact range retrieval, dependency closure, peak memory, parallelism, and behavior under corruption.
 5. Characterize failure cases, deployment costs, and reproducibility across environments.
 
-A proposed method should be evaluated against the smallest relevant conventional baseline under comparable conditions. Decoder availability, shared state, metadata, residuals and reconstruction costs must be accounted for. No stage above is presented as already implemented beyond the experiments described in PRT-BL-001.
+A proposed method should be evaluated against the smallest relevant conventional baseline under comparable conditions. Decoder availability, shared state, metadata, residuals and reconstruction costs must be accounted for. The baseline and technical report document the experiments completed to date.
 
 ## Research records
 
@@ -74,10 +82,11 @@ A proposed method should be evaluated against the smallest relevant conventional
 | :-- | :-- | :-- |
 | PRT-CN-001 | [Pratirupa: Toward a Framework for Exact Computational Representation of Information](Paper/PRT-CN-001.pdf) | Research scope, proposed formalism, hypotheses, evaluation protocol and roadmap |
 | PRT-BL-001 | [Storage by Reconstruction: An Experimental Baseline for Lossless Computational Archiving](Paper/Pratirupa_PRT-BL-001.pdf) | Implemented methods, measurements, controls and reproducibility record |
+| PRT-TR-001 | [Storage by Reconstruction, Execution by Demand](Paper/PRT-TR-001.pdf) | Trials 01–09 on adaptive representation, query equivalence, and selective execution |
 
 ## Status
 
-Pratirupa is at the experimental research stage. General representation synthesis, graph optimization, selective retrieval and long-term archival stability remain open problems. The PDF pilot offers limited evidence for structural exposure (H1). For parametric discovery (H2), W16A shows size savings on designed affine inputs using a fixed detector. Candidate search time and net benefit on held-out data remain unmeasured. Selective reconstruction from compositional descriptions (H3) remains untested. Stronger generalization claims require evaluation on a representative public held-out corpus. This documentation package does not include the prototype implementation or the private PDF input.
+Pratirupa is at the experimental research stage. General representation synthesis, graph optimization, selective retrieval and long-term archival stability remain open problems. The PDF pilot offers limited evidence for structural exposure (H1). For parametric discovery (H2), W16A shows size savings on designed affine inputs using a fixed detector. Candidate search time and net benefit on held-out data remain unmeasured. PRT-TR-001 provides initial evidence for selective reconstruction (H3) on specific byte ranges and texture regions. General dependency bounds remain open. Stronger generalization claims require evaluation on a representative public held-out corpus. The public repository contains the reports. The companion measurement package, prototype code, private boards and original inputs are outside this publication.
 
 ## Citation
 
@@ -98,6 +107,15 @@ Please cite the relevant research record, rather than attributing unverified cap
   title       = {Storage by Reconstruction: An Experimental Baseline for Lossless Computational Archiving},
   institution = {Arkhiva Labs},
   number      = {PRT-BL-001},
+  year        = {2026},
+  month       = dec
+}
+
+@techreport{arkhiva2026demand,
+  author      = {{Arkhiva Labs}},
+  title       = {Storage by Reconstruction, Execution by Demand: An Empirical Investigation of Adaptive Information Representation, Computational Equivalence, and Demand-Driven Execution},
+  institution = {Arkhiva Labs},
+  number      = {PRT-TR-001},
   year        = {2026},
   month       = dec
 }
